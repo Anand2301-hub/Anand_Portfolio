@@ -361,15 +361,14 @@ main, .site-footer { position: relative; z-index: 1; }
 /* About */
 .portrait {
   display: block;
-  width: 220px;
-  height: 220px;
+  width: 168px;
+  height: 168px;
   object-fit: cover;
-  margin: -130px auto 1.8rem;
+  margin: 0 0 1.3rem;
   border-radius: 50%;
-  border: 3px solid var(--cyan);
+  border: 2px solid var(--cyan);
   box-shadow: var(--shadow);
 }
-
 .prose { max-width: 62ch; font-size: 1.08rem; color: var(--muted); }
 .prose:first-child { color: var(--text); }
 
@@ -397,6 +396,7 @@ main, .site-footer { position: relative; z-index: 1; }
 /* Skills */
 .skill-card .icon-tile { margin-bottom: 1rem; }
 .skill-card .tags { margin-top: 0.7rem; }
+
 /* Projects */
 .project-head { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.9rem; }
 .project-head h3 { margin: 0; font-size: 1.25rem; }
@@ -410,10 +410,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .cert-card i { font-size: 1.5rem; color: var(--cyan); display: block; margin-bottom: 0.8rem; }
 .cert-card h3 { font-size: 1.02rem; }
 .cert-card p { color: var(--muted); font-size: 0.92rem; }
-.cert-link { display: inline-block; margin-top: 1.2rem; padding: 0.65rem 1rem; font-size: 0.9rem; font-weight: 500; }
-
-/* Internship Certificate Button Spacing */
-.timeline .project-actions { margin-top: 1.2rem; }
+.cert-link { display: inline-block; margin-top: 0.6rem; font-size: 0.9rem; font-weight: 500; }
 
 /* Contact */
 .contact-list { display: grid; gap: 1rem; margin: 0; }
