@@ -1,0 +1,490 @@
+/* =========================================================
+   Anand R | Portfolio styles
+   Sections in this file:
+   1. Design tokens (colours, fonts) for dark + light themes
+   2. Base / reset
+   3. Reusable components (buttons, cards, tags, chips)
+   4. Navigation
+   5. Hero
+   6. Sections (about, timeline, skills, projects, certs, contact)
+   7. Footer + toast
+   8. Reveal animation + reduced motion
+   ========================================================= */
+
+/* ---------- 1. DESIGN TOKENS ---------- */
+:root {
+  /* Dark theme (default): navy base, electric blue + cyan accents */
+  --bg: #060b18;
+  --band: rgba(14, 26, 51, 0.55);        /* tint for alternate sections */
+  --surface: #0d1a35;
+  --surface-2: #132449;
+  --line: rgba(120, 150, 220, 0.18);
+  --text: #e8eefc;
+  --muted: #9aabcf;
+  --blue: #2f6bff;
+  --blue-hover: #4a80ff;
+  --accent-text: #7aa8ff;                /* blue that stays readable on navy */
+  --cyan: #22d3ee;
+  --net-rgb: 110, 160, 255;              /* colour of background network lines */
+  --nav-bg: rgba(6, 11, 24, 0.78);
+  --shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.7);
+
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+}
+
+[data-theme="light"] {
+  --bg: #f4f7ff;
+  --band: rgba(228, 236, 255, 0.7);
+  --surface: #ffffff;
+  --surface-2: #eef3ff;
+  --line: rgba(30, 60, 140, 0.16);
+  --text: #0b1530;
+  --muted: #455682;
+  --blue: #1f55e0;
+  --blue-hover: #1743b8;
+  --accent-text: #1f55e0;
+  --cyan: #0a7f9a;
+  --net-rgb: 31, 85, 224;
+  --nav-bg: rgba(244, 247, 255, 0.85);
+  --shadow: 0 18px 40px -26px rgba(20, 40, 100, 0.4);
+}
+
+/* ---------- 2. BASE ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;              /* keeps headings clear of the sticky nav */
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+a { color: var(--accent-text); }
+a:hover { color: var(--cyan); }
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  background: var(--blue);
+  color: #fff;
+  border-radius: var(--radius-control);
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 1rem; color: #fff; }
+
+/* Network background canvas sits behind everything */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+main, .site-footer { position: relative; z-index: 1; }
+.site-nav { z-index: 1030; }             /* stays above page content (Bootstrap's .fixed-top pins it) */
+
+/* ---------- 3. REUSABLE COMPONENTS ---------- */
+
+/* Buttons (built on Bootstrap's .btn) */
+.btn {
+  font-weight: 500;
+  border-radius: var(--radius-control);
+  padding: 0.7rem 1.3rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.btn-sm { padding: 0.45rem 0.9rem; font-size: 0.9rem; }
+
+.btn-accent {
+  background: var(--blue);
+  border: 1px solid var(--blue);
+  color: #fff;
+}
+.btn-accent:hover, .btn-accent:focus-visible {
+  background: var(--blue-hover);
+  border-color: var(--blue-hover);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-outline-x {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.btn-outline-x:hover, .btn-outline-x:focus-visible {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: transparent;
+  transform: translateY(-2px);
+}
+
+/* Round icon buttons (social, theme toggle, mobile menu) */
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.1rem;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.icon-btn:hover, .icon-btn:focus-visible { color: var(--cyan); border-color: var(--cyan); transform: translateY(-2px); }
+
+/* Cards */
+.card-x {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.3s ease;
+}
+.card-x h3 { font-size: 1.15rem; margin: 0 0 0.4rem; }
+.card-x p:last-child { margin-bottom: 0; }
+
+/* Only linked/interactive cards and grid cards lift on hover */
+.skill-card:hover, .project-card:hover, .cert-card:hover, a.card-x:hover {
+  border-color: rgba(var(--net-rgb), 0.6);
+  transform: translateY(-4px);
+}
+
+/* Square icon tile used on skill + project cards */
+.icon-tile {
+  width: 46px;
+  height: 46px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.3rem;
+  color: var(--cyan);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  flex: none;
+}
+
+/* Technology tags */
+.tags, .chips {
+  list-style: none;
+  padding: 0;
+  margin: 0.9rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tags li {
+  font-size: 0.85rem;
+  padding: 0.25rem 0.75rem;
+  color: var(--accent-text);
+  background: rgba(var(--net-rgb), 0.1);
+  border: 1px solid rgba(var(--net-rgb), 0.28);
+  border-radius: var(--radius-pill);
+}
+/* Chips: the networking topics NetSage AI covers (square-ish so they differ from tags) */
+.chips li {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  color: var(--cyan);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+/* ---------- 4. NAVIGATION ---------- */
+.site-nav {
+  padding: 0.7rem 0;
+  background: transparent;
+  transition: background-color 0.3s ease, border-color 0.3s ease, padding 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+.site-nav.scrolled {
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--line);
+  padding: 0.45rem 0;
+}
+
+.brand { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--text); }
+.brand:hover { color: var(--text); }
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  display: inline-grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+  background: var(--blue);
+  border-radius: 10px;
+}
+.brand-name { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
+
+.site-nav .nav-link {
+  color: var(--muted);
+  font-weight: 500;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  transition: color 0.2s ease;
+}
+.site-nav .nav-link:hover,
+.site-nav .nav-link.active { color: var(--text); }
+.site-nav .nav-link.active { box-shadow: inset 0 -2px 0 var(--cyan); border-radius: 0; }
+
+/* Theme toggle shows the icon for the theme you'd switch TO */
+.theme-toggle .icon-moon { display: none; }
+[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+[data-theme="light"] .theme-toggle .icon-moon { display: inline; }
+
+/* Mobile menu panel */
+@media (max-width: 1199.98px) {
+  .site-nav .navbar-collapse {
+    margin-top: 0.7rem;
+    padding: 0.6rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+  }
+  .site-nav .nav-link.active { box-shadow: none; background: var(--surface-2); border-radius: 8px; }
+}
+
+/* ---------- 5. HERO ---------- */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 7rem 0 4rem;
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  color: var(--cyan);
+  margin-bottom: 0.9rem;
+}
+
+.hero-title {
+  font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+  font-weight: 700;
+  max-width: 17ch;
+  margin-bottom: 1.2rem;
+}
+
+/* Subtitle: Computer Science Student | AI Enthusiast | Software Developer */
+.hero-roles {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.hero-roles li + li::before {
+  content: "|";
+  content: "|" / "";
+  margin-right: 0.9rem;
+  color: var(--line);
+}
+
+.hero-intro { max-width: 56ch; font-size: 1.08rem; color: var(--muted); margin-bottom: 1.8rem; }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.8rem; }
+
+.social-row { list-style: none; padding: 0; margin: 0; display: flex; gap: 0.7rem; }
+
+/* Network topology illustration */
+.topology { margin: 0; }
+.topology svg { width: 100%; height: auto; display: block; }
+.topology figcaption { margin-top: 0.6rem; text-align: center; font-size: 0.85rem; color: var(--muted); }
+
+.topo-links path { stroke: var(--line); }
+.topo-links .link-a { stroke: rgba(var(--net-rgb), 0.45); }
+.topo-links .link-b { stroke: rgba(34, 211, 238, 0.45); }
+.topo-links .link-dash { stroke: var(--muted); opacity: 0.55; stroke-width: 1.5; }
+
+.topo-node rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.topo-node text { fill: var(--text); font-family: var(--font-body); font-size: 12.5px; font-weight: 500; }
+.topo-host rect { fill: var(--surface-2); }
+
+.packet-a { fill: var(--accent-text); }
+.packet-b { fill: var(--cyan); }
+
+/* ---------- 6. SECTIONS ---------- */
+.section { padding: clamp(4rem, 8vw, 6.5rem) 0; }
+.section-band { background: var(--band); border-block: 1px solid var(--line); }
+
+.section-head { margin-bottom: 2.4rem; max-width: 60ch; }
+.section-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); margin-bottom: 0.6rem; }
+.section-head p { color: var(--muted); font-size: 1.05rem; margin: 0; }
+
+/* About */
+.portrait {
+  display: block;
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  margin: -130px auto 1.8rem;
+  border-radius: 50%;
+  border: 3px solid var(--cyan);
+  box-shadow: var(--shadow);
+}
+
+.prose { max-width: 62ch; font-size: 1.08rem; color: var(--muted); }
+.prose:first-child { color: var(--text); }
+
+.facts { margin: 0; display: grid; gap: 1.1rem; }
+.facts dt { font-weight: 600; font-size: 0.9rem; color: var(--cyan); }
+.facts dd { margin: 0.15rem 0 0; }
+
+/* Timeline (education + experience) */
+.timeline { list-style: none; margin: 0; padding: 0 0 0 1.6rem; border-left: 2px solid var(--line); display: grid; gap: 1.4rem; max-width: 780px; }
+.timeline-item { position: relative; }
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.6rem - 7px);
+  top: 1.7rem;
+  width: 12px;
+  height: 12px;
+  background: var(--cyan);
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+}
+.item-org { color: var(--accent-text); font-weight: 500; margin-bottom: 0.15rem; }
+.item-date { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.6rem; }
+
+/* Skills */
+.skill-card .icon-tile { margin-bottom: 1rem; }
+.skill-card .tags { margin-top: 0.7rem; }
+/* Projects */
+.project-head { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.9rem; }
+.project-head h3 { margin: 0; font-size: 1.25rem; }
+.project-sub { color: var(--accent-text); font-weight: 500; }
+.project-card { display: flex; flex-direction: column; }
+.project-card .project-actions { margin-top: auto; padding-top: 1.3rem; display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.project-card-lead { border-color: rgba(var(--net-rgb), 0.45); }
+.project-card .chips { margin-top: 0.4rem; }
+
+/* Certifications */
+.cert-card i { font-size: 1.5rem; color: var(--cyan); display: block; margin-bottom: 0.8rem; }
+.cert-card h3 { font-size: 1.02rem; }
+.cert-card p { color: var(--muted); font-size: 0.92rem; }
+.cert-link { display: inline-block; margin-top: 1.2rem; padding: 0.65rem 1rem; font-size: 0.9rem; font-weight: 500; }
+
+/* Internship Certificate Button Spacing */
+.timeline .project-actions { margin-top: 1.2rem; }
+
+/* Contact */
+.contact-list { display: grid; gap: 1rem; margin: 0; }
+.contact-item { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.3rem; color: var(--text); text-decoration: none; }
+.contact-item i { font-size: 1.4rem; color: var(--cyan); }
+.contact-item span { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.contact-item strong { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+
+/* Form (Bootstrap .form-control restyled for both themes) */
+.contact-form { padding: 1.8rem; }
+.form-label { font-weight: 500; }
+.form-control {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  padding: 0.7rem 0.9rem;
+}
+.form-control:focus {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
+}
+.form-control.is-invalid { border-color: #ff6b81; background-image: none; }
+.invalid-feedback { color: #ff8da0; }
+[data-theme="light"] .invalid-feedback { color: #c2223f; }
+.form-status { margin: 1rem 0 0; min-height: 1.5rem; color: var(--muted); }
+.form-status.is-success { color: var(--cyan); }
+
+/* ---------- 7. FOOTER + TOAST ---------- */
+.site-footer { padding: 2.2rem 0; border-top: 1px solid var(--line); background: var(--band); }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; }
+.footer-name { font-family: var(--font-display); font-weight: 600; margin: 0; }
+.footer-copy { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+.toast-msg {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 3000;
+  transform: translate(-50%, 1rem);
+  opacity: 0;
+  pointer-events: none;
+  padding: 0.7rem 1.2rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--cyan);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.toast-msg.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 8. REVEAL ANIMATION + REDUCED MOTION ---------- */
+/* Only hidden when JavaScript is running, so the page never ends up blank without it */
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* Small screens */
+@media (max-width: 575.98px) {
+  .hero { padding-top: 6rem; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+  .hero-roles { flex-direction: column; }          /* stack roles; no dangling separators */
+  .hero-roles li + li::before { display: none; }
+  .card-x { padding: 1.25rem; }
+  .contact-form { padding: 1.25rem; }
+}

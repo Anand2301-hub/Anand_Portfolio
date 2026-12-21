@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ===== SEO ===== -->
+  <title>Anand R | Computer Science Student, AI &amp; Software Development Portfolio</title>
+  <meta name="description" content="Portfolio of Anand R, a B.Tech Computer Science and Engineering student at Karunya Institute of Technology and Sciences interested in AI, software development, data analytics and IoT.">
+  <meta name="author" content="Anand R">
+  <meta name="theme-color" content="#060B18">
+
+  <!-- Open Graph / social sharing. Add og:url and og:image after you publish the site. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Anand R | Computer Science Student and Software Developer">
+  <meta property="og:description" content="AI-assisted tools, web applications and IoT projects by Anand R, B.Tech CSE student at Karunya Institute of Technology and Sciences.">
+
+  <!-- Simple inline favicon (no extra file needed) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F6BFF'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EAR%3C/text%3E%3C/svg%3E">
+
+  <!-- ===== Fonts: Sora (headings) + IBM Plex Sans (body) ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- ===== Bootstrap 5 + Bootstrap Icons (CDN) ===== -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- ===== Our styles (loaded last so they can override Bootstrap) ===== -->
+  <link href="css/style.css" rel="stylesheet">
+
+  <!-- Structured data helps search engines understand the page -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Anand R",
+    "jobTitle": "B.Tech Computer Science and Engineering Student",
+    "email": "mailto:anandr24@karunya.edu",
+    "alumniOf": "Karunya Institute of Technology and Sciences",
+    "sameAs": ["https://www.linkedin.com/in/anandr2007"]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Animated network background (drawn by js/script.js) -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- =====================================================
+       NAVIGATION (sticky)
+       ===================================================== -->
+  <header>
+    <nav class="navbar navbar-expand-xl site-nav fixed-top" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand brand" href="#home" aria-label="Anand R, back to top">
+          <span class="brand-mark" aria-hidden="true">AR</span>
+          <span class="brand-name">Anand R</span>
+        </a>
+
+        <!-- Theme toggle + mobile menu button -->
+        <div class="d-flex align-items-center gap-2 order-xl-last">
+          <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme">
+            <i class="bi bi-sun-fill icon-sun" aria-hidden="true"></i>
+            <i class="bi bi-moon-stars-fill icon-moon" aria-hidden="true"></i>
+          </button>
+          <button class="icon-btn d-xl-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                  aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation menu">
+            <i class="bi bi-list" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-xl-auto me-xl-3">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+            <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+            <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- =====================================================
+         1. HOME / HERO
+         ===================================================== -->
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+
+          <div class="col-lg-7">
+            <p class="hero-name">Anand R</p>
+            <h1 id="hero-title" class="hero-title">Building Intelligent Solutions Through Code &amp; Innovation.</h1>
+
+            <ul class="hero-roles" aria-label="Roles">
+              <li>Computer Science Student</li>
+              <li>AI Enthusiast</li>
+              <li>Software Developer</li>
+            </ul>
+
+            <p class="hero-intro">
+              I'm a B.Tech Computer Science and Engineering student at Karunya Institute of Technology and Sciences.
+              I enjoy turning ideas into working software, from AI-assisted tools and web applications to IoT prototypes.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-accent"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i> View My Projects</a>
+              <!-- Put your resume PDF at assets/Anand_R_Resume.pdf -->
+              <a href="assets/Anand_R_Resume.pdf" class="btn btn-outline-x" download="Anand_R_Resume.pdf"><i class="bi bi-download" aria-hidden="true"></i> Download Resume</a>
+              <a href="#contact" class="btn btn-outline-x"><i class="bi bi-envelope-fill" aria-hidden="true"></i> Contact Me</a>
+            </div>
+
+            <ul class="social-row" aria-label="Social links">
+              <li><a class="icon-btn" href="https://github.com/Anand2301-hub" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+              <li><a class="icon-btn" href="https://www.linkedin.com/in/anandr2007" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+              <li><a class="icon-btn" href="mailto:anandr24@karunya.edu" aria-label="Send an email"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a></li>
+            </ul>
+          </div>
+
+          <!-- Hero visual: an illustrative network topology with animated packets.
+               It reflects the networking + hardware side of my work. -->
+          <div class="col-lg-5">
+            <figure class="topology">
+              <svg viewBox="0 0 480 400" role="img" aria-labelledby="topo-title topo-desc" xmlns="http://www.w3.org/2000/svg">
+                <title id="topo-title">Illustrative network topology</title>
+                <desc id="topo-desc">A router connected to two switches, each connected to two computers, with small packets travelling along the links.</desc>
+
+                <!-- Links -->
+                <g class="topo-links" fill="none" stroke-width="2">
+                  <path d="M240,84 L120,178" class="link-a"/>
+                  <path d="M240,84 L360,178" class="link-b"/>
+                  <path d="M120,214 L60,312" class="link-a"/>
+                  <path d="M120,214 L180,312" class="link-a"/>
+                  <path d="M360,214 L300,312" class="link-b"/>
+                  <path d="M360,214 L420,312" class="link-b"/>
+                  <path d="M155,196 L325,196" class="link-dash" stroke-dasharray="5 6"/>
+                </g>
+
+                <!-- Router -->
+                <g class="topo-node">
+                  <rect x="200" y="40" width="80" height="44" rx="10"/>
+                  <text x="240" y="67" text-anchor="middle">Router</text>
+                </g>
+                <!-- Switches -->
+                <g class="topo-node">
+                  <rect x="80" y="178" width="80" height="36" rx="9"/>
+                  <text x="120" y="201" text-anchor="middle">Switch</text>
+                </g>
+                <g class="topo-node">
+                  <rect x="320" y="178" width="80" height="36" rx="9"/>
+                  <text x="360" y="201" text-anchor="middle">Switch</text>
+                </g>
+                <!-- Hosts -->
+                <g class="topo-node topo-host">
+                  <rect x="28" y="312" width="64" height="34" rx="8"/><text x="60" y="334" text-anchor="middle">PC</text>
+                  <rect x="148" y="312" width="64" height="34" rx="8"/><text x="180" y="334" text-anchor="middle">PC</text>
+                  <rect x="268" y="312" width="64" height="34" rx="8"/><text x="300" y="334" text-anchor="middle">PC</text>
+                  <rect x="388" y="312" width="64" height="34" rx="8"/><text x="420" y="334" text-anchor="middle">PC</text>
+                </g>
+
+                <!-- Packets travelling along the links -->
+                <circle r="4.5" class="packet packet-a">
+                  <animateMotion dur="3.4s" repeatCount="indefinite" path="M240,84 L120,178 L120,214 L60,312"/>
+                </circle>
+                <circle r="4.5" class="packet packet-a">
+                  <animateMotion dur="3.4s" begin="1.7s" repeatCount="indefinite" path="M180,312 L120,214 L120,178 L240,84"/>
+                </circle>
+                <circle r="4.5" class="packet packet-b">
+                  <animateMotion dur="3.8s" begin="0.8s" repeatCount="indefinite" path="M240,84 L360,178 L360,214 L420,312"/>
+                </circle>
+                <circle r="4.5" class="packet packet-b">
+                  <animateMotion dur="3.8s" begin="2.7s" repeatCount="indefinite" path="M300,312 L360,214 L360,178 L240,84"/>
+                </circle>
+              </svg>
+              <figcaption>Illustrative network topology</figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         2. ABOUT ME
+         ===================================================== -->
+    <section id="about" class="section section-band" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="about-title">About me</h2>
+        </div>
+
+        <div class="row gy-4 gx-xl-5">
+          <div class="col-lg-7 reveal">
+            <p class="prose">
+              I'm a B.Tech Computer Science and Engineering student at Karunya Institute of Technology and Sciences,
+              interested in artificial intelligence, software development, ui/ux designer.
+            </p>
+            <p class="prose">
+              I like building practical things that work from end to end: AI-assisted tools that help people fix real
+              problems, web applications that make data easy to read, and IoT solutions that sense and react to the
+              physical world.
+            </p>
+            <p class="prose">
+              I'm looking for internships and campus placement opportunities where I can keep learning, contribute to a
+              team and build software that is genuinely useful.
+            </p>
+          </div>
+
+          <div class="col-lg-5 reveal">
+            <img class="portrait" src="assets/images/anand-portrait.webp" width="640" height="640" loading="lazy"
+                 alt="Portrait of Anand R in a dark collared shirt">
+            <dl class="facts card-x">
+              <div><dt>Studying</dt><dd>B.Tech Computer Science and Engineering</dd></div>
+              <div><dt>College</dt><dd>Karunya Institute of Technology and Sciences</dd></div>
+              <div><dt>Interests</dt><dd>Artificial Intelligence, software development, ui/ux designer, IoT</dd></div>
+              <div><dt>Looking for</dt><dd>Internships and campus placement opportunities</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         3. EDUCATION (a real sequence, so a timeline fits)
+         ===================================================== -->
+    <section id="education" class="section" aria-labelledby="education-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="education-title">Education</h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <div class="card-x">
+              <h3>B.Tech Computer Science and Engineering</h3>
+              <p class="item-org">Karunya Institute of Technology and Sciences</p>
+              <p class="item-date">2024 to 2028</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <div class="card-x">
+              <h3>Higher Secondary Certificate (HSC)</h3>
+              <p class="item-org">New Power Matric Hr. Sec. School</p>
+              <p class="item-date">2024</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <div class="card-x">
+              <h3>Secondary School Leaving Certificate (SSLC)</h3>
+              <p class="item-org">Annai Teresa Matric Hr. Sec. School</p>
+              <p class="item-date">2022</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         4. TECHNICAL SKILLS (no made-up percentages)
+         ===================================================== -->
+    <section id="skills" class="section section-band" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="skills-title">Technical skills</h2>
+          <p>The languages, tools and concepts I work with, grouped by area.</p>
+        </div>
+
+        <ul class="row g-4 list-unstyled">
+          <li class="col-md-6 col-xl-4 reveal">
+            <div class="card-x skill-card h-100">
+              <span class="icon-tile"><i class="bi bi-braces" aria-hidden="true"></i></span>
+              <h3>Programming</h3>
+              <ul class="tags"><li>Python</li><li>C</li><li>Java</li><li>HTML</li></ul>
+            </div>
+          </li>
+          <li class="col-md-6 col-xl-4 reveal">
+            <div class="card-x skill-card h-100">
+              <span class="icon-tile"><i class="bi bi-cpu" aria-hidden="true"></i></span>
+              <h3>AI &amp; Data</h3>
+              <ul class="tags"><li>AI Fundamentals</li><li>Machine Learning Fundamentals</li><li>Data Analytics</li></ul>
+            </div>
+          </li>
+          <li class="col-md-6 col-xl-4 reveal">
+            <div class="card-x skill-card h-100">
+              <span class="icon-tile"><i class="bi bi-globe2" aria-hidden="true"></i></span>
+              <h3>Web Development</h3>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Node.js</li><li>Express.js</li></ul>
+            </div>
+          </li>
+          <li class="col-md-6 col-xl-4 reveal">
+            <div class="card-x skill-card h-100">
+              <span class="icon-tile"><i class="bi bi-database" aria-hidden="true"></i></span>
+              <h3>Database</h3>
+              <ul class="tags"><li>MongoDB</li></ul>
+            </div>
+          </li>
+          <li class="col-md-6 col-xl-4 reveal">
+            <div class="card-x skill-card h-100">
+              <span class="icon-tile"><i class="bi bi-tools" aria-hidden="true"></i></span>
+              <h3>Tools</h3>
+              <ul class="tags"><li>GitHub</li><li>Cisco Packet Tracer</li><li>Arduino</li><li>Figma</li><li>Canva</li><li>Excel</li></ul>
+            </div>
+          </li>
+          <li class="col-md-6 col-xl-4 reveal">
+            <div class="card-x skill-card h-100">
+              <span class="icon-tile"><i class="bi bi-layers" aria-hidden="true"></i></span>
+              <h3>Core Concepts</h3>
+              <ul class="tags"><li>OOP</li><li>Data Structures</li><li>DBMS</li><li>Computer Networks</li></ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         5. FEATURED PROJECTS
+         Replace each href="#" with the real link and delete the
+         "js-placeholder" class and data-label attribute.
+         ===================================================== -->
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="projects-title">Featured projects</h2>
+          <p>A mix of AI, web and hardware projects. GitHub and demo links will be added as each project is published.</p>
+        </div>
+
+        <ul class="row g-4 list-unstyled">
+
+          <!-- Project 1 -->
+          <li class="col-lg-6 reveal">
+            <article class="card-x project-card project-card-lead h-100">
+              <div class="project-head">
+                <span class="icon-tile"><i class="bi bi-diagram-3" aria-hidden="true"></i></span>
+                <h3>NetSage AI</h3>
+              </div>
+              <p class="project-sub">Cisco Packet Tracer Troubleshooting Assistant</p>
+              <p>
+                An AI-assisted network troubleshooting project designed to identify and resolve common networking
+                configuration issues.
+              </p>
+              <ul class="chips" aria-label="Issues it covers">
+                <li>VLAN</li><li>DHCP</li><li>NAT</li><li>ACL</li><li>OSPF</li><li>STP</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies"><li>Python</li><li>AI Integration</li><li>Cisco Packet Tracer</li></ul>
+              <div class="project-actions">
+              <a class="btn btn-outline-x btn-sm" href="https://github.com/Anand2301-hub/Cisco_AI" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a> 
+              </div>
+            </article>
+          </li>
+
+          <!-- Project 2 -->
+          <li class="col-lg-6 reveal">
+            <article class="card-x project-card h-100">
+              <div class="project-head">
+                <span class="icon-tile"><i class="bi bi-droplet-half" aria-hidden="true"></i></span>
+                <h3>Water Usage Monitoring and Conservation Portal</h3>
+              </div>
+              <p>
+                A web-based portal for tracking water consumption, monitoring usage and visualizing data to
+                encourage water conservation.
+              </p>
+              <ul class="tags" aria-label="Technologies">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap 5</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>Chart.js</li>
+              </ul>
+              <div class="project-actions">
+              <a class="btn btn-outline-x btn-sm" href="https://github.com/Anand2301-hub/water-usage-portal.git" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a> 
+              </div>
+            </article>
+          </li>
+
+          <!-- Project 3 -->
+          <li class="col-lg-6 reveal">
+            <article class="card-x project-card h-100">
+              <div class="project-head">
+                <span class="icon-tile"><i class="bi bi-flower2" aria-hidden="true"></i></span>
+                <h3>IoT Smart Plant Care</h3>
+              </div>
+              <p>
+                Monitors soil moisture, temperature and humidity in real time and supports automated irrigation.
+              </p>
+              <ul class="tags" aria-label="Technologies"><li>ESP8266</li><li>Blynk</li><li>Arduino</li></ul>
+              <div class="project-actions">
+              <a class="btn btn-outline-x btn-sm" href="#" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a> 
+              </div>
+            </article>
+          </li>
+
+          <!-- Project 4 -->
+          <li class="col-lg-6 reveal">
+            <article class="card-x project-card h-100">
+              <div class="project-head">
+                <span class="icon-tile"><i class="bi bi-train-front" aria-hidden="true"></i></span>
+                <h3>Automatic Railway Gate System</h3>
+              </div>
+              <p>
+                An automated railway crossing gate system using sensors and servo motors to improve safety.
+              </p>
+              <ul class="tags" aria-label="Technologies"><li>Arduino</li><li>IR Sensors</li><li>Servo Motors</li></ul>
+              <div class="project-actions">
+              <a class="btn btn-outline-x btn-sm" href="https://github.com/Anand2301-hub/Automatic-railway-gate-system.git" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a> 
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         6. INTERNSHIP EXPERIENCE
+         ===================================================== -->
+    
+<section id="experience" class="section section-band" aria-labelledby="experience-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 id="experience-title">Internship experience</h2>
+    </div>
+
+    <ol class="timeline">
+
+      <!-- Internship 1 -->
+      <li class="timeline-item reveal">
+        <div class="card-x">
+          <h3>Web Development Intern</h3>
+          <p class="item-org">Thiranex</p>
+          <p class="item-date">June 2026 to July 2026</p>
+          <p>
+            Gained practical experience building and styling web pages using HTML, CSS and JavaScript.
+          </p>
+
+          <ul class="tags" aria-label="Technologies">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+
+          <div class="project-actions">
+            <a class="btn btn-outline-x btn-sm"
+               href="assets/certificates/Thiranex_Certificate.pdf"
+               target="_blank"
+               rel="noopener noreferrer">
+              <i class="bi bi-award" aria-hidden="true"></i>
+              View Certificate
+            </a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Internship 2 -->
+      <li class="timeline-item reveal">
+        <div class="card-x">
+          <h3>Cisco AICTE Virtual Internship</h3>
+          <p class="item-org">Artificial Intelligence domain</p>
+
+          <p>
+            Completed an internship in the Artificial Intelligence domain, where I built
+            <a href="#projects">NetSage AI</a>, an AI-assisted assistant for troubleshooting Cisco Packet Tracer networks.
+          </p>
+
+          <ul class="tags" aria-label="Focus areas">
+            <li>Artificial Intelligence</li>
+            <li>Cisco Packet Tracer</li>
+            <li>Python</li>
+          </ul>
+
+          <div class="project-actions">
+            <a class="btn btn-outline-x btn-sm"
+               href="assets/certificates/Cisco_AI_Certificate.pdf"
+               target="_blank"
+               rel="noopener noreferrer">
+              <i class="bi bi-award" aria-hidden="true"></i>
+              View Certificate
+            </a>
+          </div>
+        </div>
+      </li>
+
+    </ol>
+  </div>
+</section>
+
+    <!-- =====================================================
+         7. CERTIFICATIONS
+         To add a "View certificate" link, drop the file in
+         assets/certificates/ and add inside a card, e.g.:
+         <a class="cert-link" href="assets/certificates/oracle-ai.pdf" target="_blank" rel="noopener noreferrer">View certificate</a>
+         ===================================================== -->
+    <section id="certifications" class="section" aria-labelledby="cert-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="cert-title">Certifications</h2>
+        </div>
+
+        <ul class="row g-4 list-unstyled">
+          <li class="col-md-6 col-xl-3 reveal">
+            <div class="card-x cert-card h-100">
+              <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+              <h3>Oracle Cloud Infrastructure AI Foundations Associate</h3>
+              <p>Oracle</p>
+            </div>
+          </li>
+          <li class="col-md-6 col-xl-3 reveal">
+            <div class="card-x cert-card h-100">
+              <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+              <h3>Introduction to Modern AI</h3>
+              <p>Cisco</p>
+            </div>
+          </li>
+          <li class="col-md-6 col-xl-3 reveal">
+            <div class="card-x cert-card h-100">
+              <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+              <h3>Data Analytics Essentials</h3>
+              <p>Cisco</p>
+            </div>
+          </li>
+          <li class="col-md-6 col-xl-3 reveal">
+            <div class="card-x cert-card h-100">
+              <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+              <h3>Apply AI: Analyze Customer Reviews</h3>
+              <p>Cisco</p>
+            </div>
+          </li>
+          <li class="col-md-6 col-xl-3 reveal">
+            <div class="card-x cert-card h-100">
+              <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+              <h3>Azure Data Fundamentals</h3>
+              <p>Microsoft</p>
+            </div>
+          </li>
+          <li class="col-md-6 col-xl-3 reveal">
+            <div class="card-x cert-card h-100">
+              <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+              <h3>Artificial Intelligence Fundamentals</h3>
+              <p>IBM SkillsBuild</p>
+            </div>
+          </li>
+          <li class="col-md-6 col-xl-3 reveal">
+            <div class="card-x cert-card h-100">
+              <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+              <h3>Practical Cyber Security</h3>
+              <p>NPTEL</p>
+            </div>
+          </li>
+          <li class="col-md-6 col-xl-3 reveal">
+            <div class="card-x cert-card h-100">
+              <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+              <h3>Microsoft Excel certifications</h3>
+              <p>Microsoft</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         8. CONTACT
+         ===================================================== -->
+    <section id="contact" class="section section-band" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="contact-title">Contact</h2>
+          <p>Have an opportunity or a question? Send a message, and I'll get back to you.</p>
+        </div>
+
+        <div class="row gy-4 gx-xl-5">
+          <div class="col-lg-5 reveal">
+            <ul class="contact-list list-unstyled">
+              <li>
+                <a class="card-x contact-item" href="mailto:anandr24@karunya.edu">
+                  <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+                  <span><strong>Email</strong>anandr24@karunya.edu</span>
+                </a>
+              </li>
+              <li>
+                <a class="card-x contact-item" href="tel:+918122706528">
+                  <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+                  <span><strong>Phone</strong>+91-8122706528</span>
+                </a>
+              </li>
+              <li>
+                <a class="card-x contact-item" href="https://www.linkedin.com/in/anandr2007" target="_blank" rel="noopener noreferrer">
+                  <i class="bi bi-linkedin" aria-hidden="true"></i>
+                  <span><strong>LinkedIn</strong>linkedin.com/in/anandr2007</span>
+                </a>
+              </li>
+              <li>
+                <a class="card-x contact-item" href="https://github.com/Anand2301-hub" target="_blank" rel="noopener noreferrer">
+                  <i class="bi bi-github" aria-hidden="true"></i>
+                  <span><strong>GitHub</strong>Anand2301-hub</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-7 reveal">
+            <form id="contactForm" class="card-x contact-form" novalidate>
+              <div class="mb-3">
+                <label for="cf-name" class="form-label">Your name</label>
+                <input type="text" class="form-control" id="cf-name" name="name" autocomplete="name" required aria-describedby="cf-name-error">
+                <div class="invalid-feedback" id="cf-name-error">Please enter your name.</div>
+              </div>
+              <div class="mb-3">
+                <label for="cf-email" class="form-label">Your email</label>
+                <input type="email" class="form-control" id="cf-email" name="email" autocomplete="email" required aria-describedby="cf-email-error">
+                <div class="invalid-feedback" id="cf-email-error">Please enter a valid email address.</div>
+              </div>
+              <div class="mb-3">
+                <label for="cf-message" class="form-label">Message</label>
+                <textarea class="form-control" id="cf-message" name="message" rows="5" required aria-describedby="cf-message-error"></textarea>
+                <div class="invalid-feedback" id="cf-message-error">Please write a message.</div>
+              </div>
+              <button type="submit" class="btn btn-accent"><i class="bi bi-send-fill" aria-hidden="true"></i> Send message</button>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       9. FOOTER
+       ===================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-name">Anand R</p>
+          <p class="footer-copy">&copy; <span id="year">2026</span> Anand R. All rights reserved.</p>
+        </div>
+        <ul class="social-row" aria-label="Social links">
+          <li><a class="icon-btn js-placeholder" href="Anand2301-hub" data-label="GitHub profile" aria-label="GitHub profile"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+          <li><a class="icon-btn" href="https://www.linkedin.com/in/anandr2007" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+          <li><a class="icon-btn" href="mailto:anandr24@karunya.edu" aria-label="Send an email"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a></li>
+          <li><a class="icon-btn" href="#home" aria-label="Back to top"><i class="bi bi-arrow-up" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Small message that appears when a placeholder link is clicked -->
+  <div class="toast-msg" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts: Bootstrap (navbar collapse) then our own code -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
